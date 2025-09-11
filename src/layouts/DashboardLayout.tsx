@@ -15,7 +15,6 @@ import {
   BellOutlined,
   UserOutlined,
   SettingOutlined,
-  LogoutOutlined,
   DownOutlined,
 } from "@ant-design/icons";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
@@ -27,8 +26,6 @@ import {
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/editor/Logo";
 import { gcbTheme } from "@/themes";
-import { useMsal } from "@azure/msal-react";
-import { useAccountInfo } from "@/hooks/useAccountInfo";
 import { useModule } from "@/hooks/useModule";
 
 const { Sider, Header, Content } = Layout;
@@ -80,10 +77,7 @@ export const DashboardLayout = () => {
   const [selectedModule, setSelectedModule] = useState(modules[0]);
   const navigate = useNavigate();
   const location = useLocation();
-  const { instance } = useMsal();
-  const { accountInfo } = useAccountInfo();
-  const idToken = accountInfo?.idToken;
-  const {data, isLoading, error} = useModule(idToken || '');
+  const {data, isLoading, error} = useModule('');
 
   /**
    * Use o data onde vem os modulos e menus
@@ -110,12 +104,6 @@ export const DashboardLayout = () => {
       label: "Configurações",
       icon: <SettingOutlined />,
       onClick: () => {},
-    },
-    {
-      key: "2",
-      label: "Logout",
-      icon: <LogoutOutlined />,
-      onClick: () => instance.logout(),
     },
   ];
 
@@ -253,13 +241,12 @@ export const DashboardLayout = () => {
                     type="text"
                     icon={
                       <Avatar
-                        src={accountInfo?.photoUrl}
-                        icon={!accountInfo?.photoUrl && <UserOutlined />}
+                        icon={<UserOutlined />}
                         style={{ backgroundColor: "#0033C6" }}
                       />
                     }
                     style={{ marginLeft: 16 }}
-                  >{accountInfo ? accountInfo.username : ''}</Button> 
+                  >Usuário</Button> 
                 </Dropdown>
               </div>
             </div>
