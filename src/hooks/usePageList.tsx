@@ -1,36 +1,45 @@
 import { useState, useEffect } from 'react';
-
-interface Page {
-  id: string;
-  title: string;
-  imageUrl: string;
-  state: any; 
-}
+import { listPages, Page } from '../api/pages';
 
 export function usePageList() {
   const [pages, setPages] = useState<Page[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const fetchPages = async () => {
+    try {
+      setIsLoading(true);
+      setError(null);
+      
+      const response = await listPages();
+      
+      if (response.success && response.pages) {
+        setPages(response.pages);
+      } else {
+        setError(response.error || 'Erro ao carregar páginas');
+        setPages([]);
+      }
+    } catch (err) {
+      console.error('❌ Erro ao buscar páginas:', err);
+      setError('Erro ao carregar páginas');
+      setPages([]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   useEffect(() => {
-    // mock fetch
-    const fetchPages = async () => {
-      setIsLoading(true);
-      const items = JSON.parse(localStorage.getItem("states") || "[{}]");
-      await new Promise(resolve => setTimeout(resolve, 1500));
-
-      const mockPages: Page[] = items.map((item: any) => ({
-        id: item.id,
-        title: item.title,
-        imageUrl: item.imageUrl,
-        state: item.state,
-      }));
-
-      setPages(mockPages);
-      setIsLoading(false);
-    };
-
     fetchPages();
   }, []);
 
-  return { pages, isLoading };
+  const refreshPages = () => {
+    fetchPages();
+  };
+
+  return { 
+    pages, 
+    isLoading, 
+    error, 
+    refreshPages 
+  };
 }

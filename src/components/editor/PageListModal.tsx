@@ -1,9 +1,9 @@
 import React, { Suspense } from "react";
-import { Modal, Button, Card, Skeleton, ConfigProvider } from "antd";
+import { Modal, Button, Card, Skeleton, ConfigProvider, message } from "antd";
 import { usePageList } from "@/hooks/usePageList";
 import { editorTheme } from "./theme";
 import { useEditor } from "@craftjs/core";
-import lz from "lzutf8";
+import { loadPage, deletePage } from "@/api/pages";
 
 const PageCard = React.lazy(() => import("./PageCard"));
 
@@ -18,32 +18,48 @@ export const PageListModal: React.FC<PageListModalProps> = ({
   onNewPage,
   onPageSelect,
 }) => {
-  const { pages, isLoading } = usePageList();
+  const { pages, isLoading, error, refreshPages } = usePageList();
   const { actions } = useEditor((state) => ({
     enabled: state.options.enabled,
   }));
 
-  const handleLoadPage = (id: string) => {
-    const pageToLoad = pages.find((page) => page.id === id);
-    if (pageToLoad && pageToLoad.state) {
-      try {
-        const decompressedState = lz.decompress(
-          lz.decodeBase64(pageToLoad.state)
-        );
-
-        // Verificar se o JSON é válido
-        JSON.parse(decompressedState);
-
-        actions.deserialize(decompressedState);
+  const handleLoadPage = async (id: string) => {
+    try {
+      const response = await loadPage(id);
+      
+      if (response.success && response.page) {
+        // O estado já vem descomprimido da API
+        actions.deserialize(response.page.state);
         onPageSelect(id);
-      } catch (error) {
-        console.error("Erro ao carregar a página:", error);
+        
+        // Notificar que uma página foi carregada (para o Header saber qual página está ativa)
+        window.dispatchEvent(new CustomEvent('pageLoaded', { detail: { pageId: id } }));
+        
+        message.success('Página carregada com sucesso!');
+      } else {
+        message.error(response.error || 'Erro ao carregar página');
       }
-    } else {
-      console.warn("Página não encontrada ou estado vazio");
-      alert(
-        "Não foi possível carregar a página. Estado vazio ou página não encontrada."
-      );
+    } catch (error) {
+      console.error("Erro ao carregar a página:", error);
+      message.error('Erro ao carregar página');
+    }
+  };
+
+  const handleDeletePage = async (id: string, event: React.MouseEvent) => {
+    event.stopPropagation();
+    
+    try {
+      const response = await deletePage(id);
+      
+      if (response.success) {
+        message.success('Página deletada com sucesso!');
+        refreshPages(); // Atualizar a lista
+      } else {
+        message.error(response.error || 'Erro ao deletar página');
+      }
+    } catch (error) {
+      console.error("Erro ao deletar página:", error);
+      message.error('Erro ao deletar página');
     }
   };
 
@@ -88,8 +104,14 @@ export const PageListModal: React.FC<PageListModalProps> = ({
                 />
               ))}
 
-          {!isLoading &&
-            Boolean(pages.length) &&
+          {error && (
+            <div style={{ width: '100%', textAlign: 'center', padding: '20px' }}>
+              <p style={{ color: 'red' }}>Erro: {error}</p>
+              <Button onClick={refreshPages}>Tentar novamente</Button>
+            </div>
+          )}
+
+          {!isLoading && !error && Boolean(pages.length) &&
             pages.map((page: any) => (
               <Suspense
                 key={page.id}
@@ -110,9 +132,17 @@ export const PageListModal: React.FC<PageListModalProps> = ({
                 <PageCard
                   page={page}
                   onSelect={() => handleLoadPage(page.id)}
+                  onDelete={(event) => handleDeletePage(page.id, event)}
                 />
               </Suspense>
             ))}
+
+          {!isLoading && !error && pages.length === 0 && (
+            <div style={{ width: '100%', textAlign: 'center', padding: '40px' }}>
+              <p>Nenhuma página salva ainda.</p>
+              <p>Clique em "Criar Nova Página" para começar!</p>
+            </div>
+          )}
         </div>
       </Modal>
     </ConfigProvider>

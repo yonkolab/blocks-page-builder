@@ -23,5 +23,16 @@ export default defineConfig({
   },
   server: {
     port: 3000
+  },
+  define: {
+    global: 'globalThis',
+  },
+  optimizeDeps: {
+    exclude: ['better-sqlite3']
+  },
+  build: {
+    rollupOptions: {
+      external: ['better-sqlite3']
+    }
   }
 })
