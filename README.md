@@ -28,7 +28,7 @@ Um construtor de páginas visual moderno construído com React, TypeScript e Vit
 1. Clone o repositório:
 ```bash
 git clone git@github.com:leandroruel/poc-page-builder.git
-cd poc-page-builder
+cd blocks-page-builder
 ```
 
 2. Instale as dependências:
