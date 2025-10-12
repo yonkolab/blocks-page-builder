@@ -1,9 +1,13 @@
-# 🎨 BLOCKS Page Builder
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Open Source](https://img.shields.io/badge/Open%20Source-❤️-red.svg)](https://opensource.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)](https://reactjs.org/)
+<div align="center">
+  <img src="src/assets/blocks_logo.png" alt="BLOCKS Page Builder Logo" width="200"/>
+  
+  # 🎨 BLOCKS Page Builder
+  
+  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+  [![Open Source](https://img.shields.io/badge/Open%20Source-❤️-red.svg)](https://opensource.org/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+  [![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)](https://reactjs.org/)
+</div>
 
 A modern visual page builder built with React, TypeScript, and Vite. This project allows you to create dynamic web pages through an intuitive drag-and-drop interface, without requiring technical programming knowledge.
 
