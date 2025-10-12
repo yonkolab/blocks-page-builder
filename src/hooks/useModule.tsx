@@ -1,21 +1,22 @@
 import { useQuery } from "@tanstack/react-query";
-import api from "@/api";
+import ApiClient from "@/api/client";
 
 export const useModule = (userToken: string) => {
   const contextPath = import.meta.env.VITE_API_CONTEXT_PATH;
   const pageSize = 500;
 
   /**
-   * Get all modules from the api
-   * @param param0
-   * @returns
+   * Get all modules from the api using native fetch
+   * @returns Promise with API response
    */
   const getModule = async () => {
-    // Se não há token, retorna dados mockados
+    // If no token, return mock data
     if (!userToken) {
       return { data: null };
     }
-    return await api(userToken).get(`${contextPath}/setup/module/all/0/${pageSize}`);
+    
+    const apiClient = ApiClient.create(userToken);
+    return await apiClient.get(`${contextPath}/setup/module/all/0/${pageSize}`);
   };
 
   /**
@@ -26,7 +27,7 @@ export const useModule = (userToken: string) => {
     queryKey: ["entities"], 
     queryFn: getModule, 
     gcTime: 0,
-    enabled: !!userToken // Só executa se houver token
+    enabled: !!userToken // Only execute if there's a token
   });
   const { isLoading, error, data } = query;
 

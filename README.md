@@ -28,7 +28,7 @@ A modern visual page builder built with React, TypeScript, and Vite. This projec
 - **Craft.js** - Framework for drag-and-drop editors
 - **React Router** - Client-side routing
 - **TanStack Query** - State management and caching
-- **Axios** - HTTP client
+- **Native Fetch API** - HTTP client (no external dependencies)
 
 ## 📦 Installation
 
