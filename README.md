@@ -9,7 +9,7 @@
   [![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)](https://reactjs.org/)
 </div>
 
-A modern visual page builder built with React, TypeScript, and Vite. This project allows you to create dynamic web pages through an intuitive drag-and-drop interface, without requiring technical programming knowledge.
+A modern visual page builder built with React, TypeScript, and Vite, powered by Craft.js for drag-and-drop functionality. This project allows you to create dynamic web pages through an intuitive drag-and-drop interface, without requiring technical programming knowledge.
 
 > **Open Source Project** - Contributions are welcome! See our [Contributing Guide](CONTRIBUTING.md) for more details.
 
@@ -22,17 +22,6 @@ A modern visual page builder built with React, TypeScript, and Vite. This projec
 - **Code Export**: Generate clean and optimized React code
 - **Customizable Themes**: Flexible theme system with customization support
 - **No Authentication**: Direct access without login required
-
-## Technologies Used
-
-- **React 18** - User interface library
-- **TypeScript** - Static typing for JavaScript
-- **Vite** - Modern and fast build tool
-- **Ant Design** - UI component library
-- **Craft.js** - Framework for drag-and-drop editors
-- **React Router** - Client-side routing
-- **TanStack Query** - State management and caching
-- **Native Fetch API** - HTTP client (no external dependencies)
 
 ## Installation
 
@@ -174,7 +163,3 @@ We thank all contributors who help make this project better!
 ## Support
 
 If you encounter any issues or have questions, please open an [issue](https://github.com/leandroruel/poc-page-builder/issues) on GitHub.
-
----
-
-**Developed using React, TypeScript, and Vite**
