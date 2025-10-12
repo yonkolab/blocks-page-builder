@@ -1,140 +1,176 @@
 # 🎨 BLOCKS Page Builder
 
-Um construtor de páginas visual moderno construído com React, TypeScript e Vite. Este projeto permite criar páginas web dinâmicas através de uma interface drag-and-drop intuitiva, sem necessidade de conhecimento técnico em programação.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Open Source](https://img.shields.io/badge/Open%20Source-❤️-red.svg)](https://opensource.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)](https://reactjs.org/)
 
-## ✨ Características
+A modern visual page builder built with React, TypeScript, and Vite. This project allows you to create dynamic web pages through an intuitive drag-and-drop interface, without requiring technical programming knowledge.
 
-- **Interface Drag & Drop**: Arraste e solte componentes para criar páginas rapidamente
-- **Componentes Pré-construídos**: Biblioteca rica de componentes reutilizáveis
-- **Preview em Tempo Real**: Visualize suas mudanças instantaneamente
-- **Responsivo**: Crie páginas que se adaptam a diferentes tamanhos de tela
-- **Exportação de Código**: Gere código React limpo e otimizado
-- **Tema Personalizável**: Sistema de temas flexível com suporte a customização
-- **Sem Autenticação**: Acesso direto sem necessidade de login
+> 🌟 **Open Source Project** - Contributions are welcome! See our [Contributing Guide](CONTRIBUTING.md) for more details.
 
-## 🚀 Tecnologias Utilizadas
+## ✨ Features
 
-- **React 18** - Biblioteca de interface de usuário
-- **TypeScript** - Tipagem estática para JavaScript
-- **Vite** - Build tool moderna e rápida
-- **Ant Design** - Biblioteca de componentes UI
-- **Craft.js** - Framework para editores drag-and-drop
-- **React Router** - Roteamento client-side
-- **TanStack Query** - Gerenciamento de estado e cache
-- **Axios** - Cliente HTTP
+- **Drag & Drop Interface**: Drag and drop components to create pages quickly
+- **Pre-built Components**: Rich library of reusable components
+- **Real-time Preview**: Visualize your changes instantly
+- **Responsive**: Create pages that adapt to different screen sizes
+- **Code Export**: Generate clean and optimized React code
+- **Customizable Themes**: Flexible theme system with customization support
+- **No Authentication**: Direct access without login required
 
-## 📦 Instalação
+## 🚀 Technologies Used
 
-1. Clone o repositório:
+- **React 18** - User interface library
+- **TypeScript** - Static typing for JavaScript
+- **Vite** - Modern and fast build tool
+- **Ant Design** - UI component library
+- **Craft.js** - Framework for drag-and-drop editors
+- **React Router** - Client-side routing
+- **TanStack Query** - State management and caching
+- **Axios** - HTTP client
+
+## 📦 Installation
+
+1. Clone the repository:
 ```bash
 git clone git@github.com:leandroruel/poc-page-builder.git
 cd blocks-page-builder
 ```
 
-2. Instale as dependências:
+2. Install dependencies:
 ```bash
 yarn install
 ```
 
-3. Inicie o servidor de desenvolvimento:
+3. Start the development server:
 ```bash
 yarn dev
 ```
 
-4. Abra [http://localhost:5173](http://localhost:5173) no seu navegador
+4. Open [http://localhost:5173](http://localhost:5173) in your browser
 
-## 🛠️ Scripts Disponíveis
+## 🛠️ Available Scripts
 
-- `yarn dev` - Inicia o servidor de desenvolvimento
-- `yarn build` - Gera build de produção
-- `yarn preview` - Visualiza o build de produção
-- `yarn lint` - Executa o linter ESLint
+- `yarn dev` - Start development server
+- `yarn build` - Generate production build
+- `yarn preview` - Preview production build
+- `yarn lint` - Run ESLint linter
 
-## 🏗️ Estrutura do Projeto
+## 🏗️ Project Structure
 
 ```
 src/
-├── components/          # Componentes reutilizáveis
-│   ├── editor/         # Componentes específicos do editor
-│   └── admin/          # Componentes administrativos
+├── components/          # Reusable components
+│   ├── editor/         # Editor-specific components
+│   └── admin/          # Administrative components
 ├── hooks/              # Custom hooks
-├── layouts/            # Layouts da aplicação
-├── pages/              # Páginas da aplicação
-├── routes/             # Configuração de rotas
-├── themes/             # Sistema de temas
-└── utils/              # Utilitários e helpers
+├── layouts/            # Application layouts
+├── pages/              # Application pages
+├── routes/             # Route configuration
+├── themes/             # Theme system
+└── utils/              # Utilities and helpers
 ```
 
-## 🎯 Funcionalidades Principais
+## 🎯 Main Features
 
-### Editor Visual
-- Interface drag-and-drop intuitiva
-- Painel de propriedades para customização
-- Preview em tempo real
-- Undo/Redo para operações
+### Visual Editor
+- Intuitive drag-and-drop interface
+- Properties panel for customization
+- Real-time preview
+- Undo/Redo operations
 
-### Componentes Disponíveis
-- Textos e títulos
-- Imagens e galerias
-- Botões e links
-- Formulários
-- Containers e layouts
-- Componentes customizados
+### Available Components
+- Texts and headings
+- Images and galleries
+- Buttons and links
+- Forms
+- Containers and layouts
+- Custom components
 
-### Sistema de Temas
-- Temas pré-definidos
-- Customização de cores
-- Tipografia personalizável
-- Espaçamentos configuráveis
+### Theme System
+- Pre-defined themes
+- Color customization
+- Customizable typography
+- Configurable spacing
 
-## 🔧 Configuração
+## 🔧 Configuration
 
-### Variáveis de Ambiente
-Crie um arquivo `.env` na raiz do projeto (se necessário):
+### Environment Variables
+Create a `.env` file in the project root (if needed):
 
 ```env
 VITE_API_CONTEXT_PATH=/api
 ```
 
-### Personalização
-O projeto está estruturado para fácil extensão:
-- Adicione novos componentes em `src/components/editor/`
-- Crie novos temas em `src/themes/`
-- Configure rotas adicionais em `src/routes/`
+### Customization
+The project is structured for easy extension:
+- Add new components in `src/components/editor/`
+- Create new themes in `src/themes/`
+- Configure additional routes in `src/routes/`
 
-## 📱 Responsividade
+## 📱 Responsiveness
 
-O page builder gera páginas que são automaticamente responsivas, adaptando-se a:
+The page builder generates pages that are automatically responsive, adapting to:
 - Desktop (1200px+)
 - Tablet (768px - 1199px)
-- Mobile (até 767px)
+- Mobile (up to 767px)
 
-## 🚀 Deploy
+## 🚀 Deployment
 
-Para fazer deploy em produção:
+To deploy to production:
 
 ```bash
 yarn build
 ```
 
-Os arquivos de build estarão na pasta `dist/` e podem ser servidos por qualquer servidor web estático.
+The build files will be in the `dist/` folder and can be served by any static web server.
 
-## 🤝 Contribuição
+## 🤝 Contributing
 
-1. Faça um fork do projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a branch (`git push origin feature/AmazingFeature`)
-5. Abra um Pull Request
+Contributions are very welcome! This is an open source project and we love seeing the community get involved.
 
-## 📄 Licença
+### ⚠️ Important: AI/LLM Policy
 
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+**Code generated by AI (ChatGPT, Claude, GitHub Copilot, etc.) will NOT be accepted in Pull Requests.** 
 
-## 📞 Suporte
+See our [Contributing Guide](CONTRIBUTING.md) for more details about this policy and how to contribute properly.
 
-Se você encontrar algum problema ou tiver dúvidas, por favor abra uma [issue](https://github.com/leandroruel/poc-page-builder/issues) no GitHub.
+### How to Contribute
+
+1. Read our [Contributing Guide](CONTRIBUTING.md)
+2. Fork the project
+3. Create a branch for your feature (`git checkout -b feature/AmazingFeature`)
+4. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+5. Push to the branch (`git push origin feature/AmazingFeature`)
+6. Open a Pull Request
+
+### Types of Contributions
+
+- 🐛 **Report bugs** - Found a problem? Open an [issue](https://github.com/leandroruel/poc-page-builder/issues)!
+- 💡 **Suggest improvements** - Have an idea? Share it with us!
+- 📝 **Improve documentation** - Help other developers
+- 🔧 **Implement features** - Add new functionality
+- 🧪 **Write tests** - Improve test coverage
+
+## 📄 License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details.
+
+## 🌟 Acknowledgments
+
+We thank all contributors who help make this project better!
+
+## 📊 Project Status
+
+- ✅ **Active**: Project in active development
+- 🔄 **Open Source**: Contributions welcome
+- 📈 **Growing**: Adding new features regularly
+
+## 📞 Support
+
+If you encounter any issues or have questions, please open an [issue](https://github.com/leandroruel/poc-page-builder/issues) on GitHub.
 
 ---
 
-**Desenvolvido com ❤️ usando React, TypeScript e Vite**
+**Developed with ❤️ using React, TypeScript, and Vite**
