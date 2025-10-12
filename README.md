@@ -1,4 +1,4 @@
-# 🎨 POC Page Builder
+# 🎨 BLOCKS Page Builder
 
 Um construtor de páginas visual moderno construído com React, TypeScript e Vite. Este projeto permite criar páginas web dinâmicas através de uma interface drag-and-drop intuitiva, sem necessidade de conhecimento técnico em programação.
 
